@@ -119,8 +119,7 @@ export const updateProfile = async (req, res) => {
   try {
     const { fullname, email, phoneNumber, bio, skills } = req.body;
 
-
-    //cloudinary comes here 
+    //cloudinary comes here
     let skillsArray;
     if (skills) {
       skillsArray = skills.split(",");
