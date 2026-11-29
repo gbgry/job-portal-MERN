@@ -16,6 +16,15 @@ export const registerCompany = async (req, res) => {
         success: false,
       });
     }
+    company = await Company.create({
+      name: companyName,
+      userId: req.id,
+    });
+    return res.status(201).json({
+      message: "company registered successfully",
+      company,
+      success: true,
+    });
   } catch (error) {
     console.log(error);
   }
