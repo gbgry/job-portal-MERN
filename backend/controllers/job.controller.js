@@ -1,4 +1,4 @@
-import { Job, job } from "../models/job.model.js";
+import { Job } from "../models/job.model.js";
 
 // admin post karega job
 export const postJob = async (req, res) => {
@@ -18,7 +18,7 @@ export const postJob = async (req, res) => {
     if (
       !title ||
       !description ||
-      !requirement ||
+      !requirements ||
       !salary ||
       !location ||
       !jobType ||
@@ -31,13 +31,14 @@ export const postJob = async (req, res) => {
         success: false,
       });
     }
-    const job = await job.create({
+    const job = await Job.create({
       title,
       description,
       requirements: requirements.split(","),
       salary: Number(salary),
       location,
       experienceLevel: experience,
+      jobType,
       position,
       company: companyId,
       created_by: userId,
@@ -57,11 +58,13 @@ export const getAllJobs = async (req, res) => {
 
     const query = {
       $or: [
-        { title: { $regex: keyword, $option: "i" } },
-        { description: { $regex: keyword, $option: "i" } },
+        { title: { $regex: keyword, $options: "i" } },
+        { description: { $regex: keyword, $options: "i" } },
       ],
     };
-    const jobs = await job.find(query);
+    const jobs = await Job.find(query)
+      .populate({ path: "company" })
+      .sort({ createdAt: -1 });
     if (!jobs) {
       return res.status(404).json({
         message: "jobs not found",
@@ -94,4 +97,18 @@ export const getJobById = async (req, res) => {
   }
 };
 
-
+export const getAdminJobs = async (req, res) => {
+  try {
+    const adminId = req.id;
+    const jobs = await Job.find({ created_by: adminId });
+    if (!jobs) {
+      return res.status(404).json({
+        message: "jobs not found",
+        success: false,
+      });
+    }
+    return res.status(200).json({ jobs, success: true });
+  } catch (error) {
+    console.log(error);
+  }
+};
