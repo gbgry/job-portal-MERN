@@ -61,7 +61,7 @@ export const getAllJobs = async (req, res) => {
     const query = {
       $or: [
         { title: { $regex: keyword, $option: "i" } },
-        { description: { $regex: keyword, $option: "i" } },
+        { title: { $regex: keyword, $option: "i" } },
       ],
     };
   } catch (error) {
