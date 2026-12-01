@@ -5,7 +5,7 @@ export const postJob = async (req, res) => {
     const {
       title,
       description,
-      requirement,
+      requirements,
       salary,
       location,
       jobType,
@@ -33,7 +33,7 @@ export const postJob = async (req, res) => {
     const job = await job.create({
       title,
       description,
-      requirement,
+      requirements: requirements.split(","),
       salary: Number(salary),
       location,
       experienceLevel: experience,
@@ -41,6 +41,17 @@ export const postJob = async (req, res) => {
       company: companyId,
       created_by: userId,
     });
+    return res
+      .status(201)
+      .json({ message: "new job creatd successfully", job, success: true });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getAllJobs = async (req, res) => {
+  try {
+    const keyword = req.query.keyword || "";
   } catch (error) {
     console.log(error);
   }
