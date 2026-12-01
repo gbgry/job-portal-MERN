@@ -52,6 +52,18 @@ export const postJob = async (req, res) => {
 export const getAllJobs = async (req, res) => {
   try {
     const keyword = req.query.keyword || "";
+    // const query = {
+    //   $or:[
+    //     {title: {$regex:keyword, $options:"i"}},
+    //     {description:{$regex:keyword,$options:"i"}}
+    //   ]
+    // }
+    const query = {
+      $or: [
+        { title: { $regex: keyword, $option: "i" } },
+        { description: { $regex: keyword, $option: "i" } },
+      ],
+    };
   } catch (error) {
     console.log(error);
   }
